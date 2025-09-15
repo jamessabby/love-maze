@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const heartsContainer = document.querySelector('.hearts-container') // grabs the hearts-container
   const playButton = document.querySelector('.play-btn');
 
-  let gameAudio = new Audio('../audio/game-audio.mp3');
+  let gameAudio = new Audio('/love-maze/audio/game-audio.mp3');
   gameAudio.volume = 1.0;
   gameAudio.loop = true; 
 

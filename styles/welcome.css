@@ -9,7 +9,7 @@ justify-content: center;
 height: 100vh;
 margin: 0;
  
-background-image: url(/images/background.png);
+background-image: url('/love-maze/images/background.png');
 background-position: center;
 background-size: cover;
 }
@@ -138,7 +138,7 @@ transition: 0.3s ease, transform 0.2s ease;
 
 .heart {
     position: absolute;   
-    background-image:   url('/images/heart.svg'); 
+    background-image:   url('/love-maze/images/heart.svg'); 
     background-size: contain; /* sets the size of svg element to match the set width and height */
     background-repeat: no-repeat;
     width: 30px; 

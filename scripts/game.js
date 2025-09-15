@@ -14,8 +14,8 @@ document.addEventListener('DOMContentLoaded', () => {
   let finishTexts = document.querySelector('.finish'); 
   const nextButton = document.querySelector('.nextButton');
 
-  let gameAudio = new Audio('../audio/game-audio.mp3');
-  let finishAudio = new Audio('../audio/finish-audio.mp3');
+  let gameAudio = new Audio('/love-maze/audio/game-audio.mp3');
+  let finishAudio = new Audio('/love-maze/audio/finish-audio.mp3');
   gameAudio.volume = 1.0;
   gameAudio.loop = true;
   gameAudio.play();
@@ -176,7 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let newLocation = currentLocation + moveStep;
     sabCharacter.style.top = newLocation + 'px';
     winChecker();
-    downButtons.classList.add('active');
+    downButton.classList.add('active');
     setTimeout(function() { 
       downButton.classList.remove("active"); 
     }, 100); 
