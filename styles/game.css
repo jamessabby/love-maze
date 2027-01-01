@@ -185,6 +185,7 @@ body {
 
 .finishScene {
   max-width: 40rem;
+  container-type: inline-size;
 }
 
 .finishDialogue {
@@ -192,6 +193,7 @@ body {
 }
 
 .finishCharacters {
+  --character-height: min(43svh, 22rem, calc((100cqw - 1rem) * 0.62));
   display: flex;
   justify-content: center;
   align-items: end;
@@ -199,9 +201,21 @@ body {
 }
 
 .finishCharacters img {
-  width: min(42%, 15rem);
-  max-height: 52svh;
-  object-fit: contain;
+  width: auto;
+  height: var(--character-height);
+}
+
+.finishCharacters :is(.sabStand, .giveRose) {
+  height: calc(var(--character-height) * 1.16);
+}
+
+/* Compensate for the transparent space below James's shoes in each pose. */
+.finishCharacters .sabStand {
+  transform: translateY(2.17%);
+}
+
+.finishCharacters .giveRose {
+  transform: translateY(3%);
 }
 
 @media (prefers-reduced-motion: reduce) {
