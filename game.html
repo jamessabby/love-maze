@@ -13,57 +13,59 @@
     />
   </head>
   <body>
-    <div class="roseContainer"></div>
+    <div class="roseContainer" aria-hidden="true"></div>
 
     <div class="dialogueContainer">
-      <img src="/love-maze/images/sab-rose.svg" class="sabRose" />
-      <div class="dialogueBox">
+      <img src="images/sab-rose.svg" class="sabRose" alt="" />
+      <div class="dialogueBox speechBubble">
         <p class="dialogueText">
-          James wants to give you a flower, can you help him go
-          through the maze?
+          James wants to give you a flower, can you help him go through the
+          maze?
         </p>
-        <img src="/love-maze/images/chatbox.svg" class="box" />
-        <button class="yesBtn">Yes</button>
+        <button type="button" class="yesBtn">Yes</button>
       </div>
     </div>
 
-    <div class="mazeScene">
-        <div class="header">
-          <h1>Love Maze</h1>
-          <p>by Sab</p>
-        </div>
-        <div class="images">
-          <img src="/love-maze/images/maze-walls.png" class="mazeWalls">
-          <img src="/love-maze/images/maze-background.png" class="mazeBackground" >
-          <img src="/love-maze/images/sab.svg" class="sab">
-          <img src="/love-maze/images/isha.svg" class="isha">
-        </div>
+    <section class="mazeScene" aria-labelledby="maze-title" tabindex="-1" hidden>
+      <div class="header">
+        <h1 id="maze-title">Love Maze</h1>
+        <p>by Sab</p>
       </div>
-
+      <div class="images">
+        <img src="images/maze-background.png" class="mazeBackground" alt="" />
+        <img src="images/maze-walls.png" class="mazeWalls" alt="Heart-shaped maze" />
+        <img src="images/sab.svg" class="sab" alt="James" />
+        <img src="images/isha.svg" class="isha" alt="Goal" />
+      </div>
       <div class="controls">
-        <button class="upButton"></button>
-        <button class="leftButton"></button>
-        <button class="rightButton"></button>
-        <button class="downButton"></button>
+        <button type="button" class="upButton" aria-label="Move up"></button>
+        <button type="button" class="leftButton" aria-label="Move left"></button>
+        <button type="button" class="rightButton" aria-label="Move right"></button>
+        <button type="button" class="downButton" aria-label="Move down"></button>
       </div>
+    </section>
 
-      <div class="finishScene">
-        <img src="/love-maze/images/sab-rose.svg" class="sabStand">
-        <img src="/love-maze/images/giveRose.svg" class="giveRose">
-        <img src="/love-maze/images/isha-stand.svg" class="ishaStand">
-        <div class="finishDialogue">
-            <p class="finish firstLine">Hey baby</p>
-            <p class="finish secondLine">Thanks for helping me</p>
-            <p class="finish thirdLine">I thought I was lost</p>
-            <p class="finish fourthLine">but then I found you</p>
-            <p class="finish fifthLine">I love you 😙</p>
-            <p class="finish sixthLine">Here's your flower</p>
-            <p class="finish seventhLine">Can I get a kiss?</p>
-          <button class="nextButton">Next</button>
-          <img src="/love-maze/images/chatbox.svg" class="finishBox">
+    <div class="finishScene" hidden>
+      <div class="finishDialogue speechBubble">
+        <div aria-live="polite">
+          <p class="finish firstLine">Hey baby</p>
+          <p class="finish secondLine" hidden>Thanks for helping me</p>
+          <p class="finish thirdLine" hidden>I thought I was lost</p>
+          <p class="finish fourthLine" hidden>but then I found you</p>
+          <p class="finish fifthLine" hidden>I love you :)</p>
+          <p class="finish sixthLine" hidden>Here's your flower</p>
+          <p class="finish seventhLine" hidden>Can I get a kiss?</p>
         </div>
+        <button type="button" class="nextButton">Next</button>
+      </div>
+      <div class="finishCharacters">
+        <img src="images/sab-rose.svg" class="sabStand" alt="" />
+        <img src="images/giveRose.svg" class="giveRose" alt="" hidden />
+        <img src="images/isha-stand.svg" class="ishaStand" alt="" />
       </div>
     </div>
-    <script src="/love-maze/scripts/game.js"></script>
+
+    <script src="scripts/maze-map.js"></script>
+    <script src="scripts/game.js"></script>
   </body>
 </html>

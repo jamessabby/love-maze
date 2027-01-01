@@ -1,183 +1,136 @@
-/* Global Styles */
-
 body {
-background-color: lightblue;
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-height: 100vh;
-margin: 0;
- 
-background-image: url('/love-maze/images/background.png');
-background-position: center;
-background-size: cover;
+  min-height: 100svh;
+  margin: 0;
+  padding: 1rem;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background: lightblue url('../images/background.png') center / cover no-repeat;
 }
 
 .fake-error {
-  font-size: 3rem;
+  border: 0;
+  padding: 0.25em;
+  background: none;
+  color: inherit;
+  font: 3rem Georgia, serif;
+  cursor: pointer;
 }
 
-/* Welcome Component Styles */
-
 main {
-  display: none;
-  background-color: lightblue;
-  width: 45%;
-  height: 50%;
-
-  border: solid;
-  border-width: 2px;
-  border-radius: 50px;
-  box-shadow: 2px 0 25px 2px rgb(11, 8, 8);
   position: relative;
+  width: min(100%, 54rem);
+  border: 2px solid;
+  border-radius: clamp(1.5rem, 4vw, 3rem);
+  background-color: lightblue;
+  box-shadow: 2px 0 25px 2px rgb(11, 8, 8);
 }
 
 .welcome {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  width: 100%; /* Make .welcome fill its parent main */
-  height: 100%; /* Make .welcome fill its parent main */
-  padding: 20px; /* Add some internal spacing */
-  box-sizing: border-box; /* Include padding in width/height calculation */
-}
-
-.second-line {
-  display: block;
+  display: grid;
+  justify-items: center;
+  padding: clamp(2rem, 5vw, 5rem) 16%;
   text-align: center;
 }
 
 .greeting {
-  font-family: "Lilita One", sans-serif;
-  font-size: 4.5rem;
-  text-align: center;
-  width: 50rem;
-  margin-bottom: 0;
+  margin: 0;
+  color: rgb(216, 60, 60);
+  font: clamp(2rem, 5vw, 4.5rem) / 1.08 "Lilita One", sans-serif;
+  text-shadow: 2px 2px 5px rgb(100, 100, 100);
 }
 
-h1 {
-  margin-top: 10px;
-  color: rgb(216, 60, 60);
-  text-shadow: 2px 2px 5px rgb(100, 100, 100);
-  
+.second-line {
+  display: block;
 }
 
 .monthsary-date {
-
-  font-family: "GFS Didot", serif;
-  font-size: 20px;
-  margin-top: 45px;
-  margin-bottom: 0;
+  margin: 1.75rem 0 0;
+  font: 700 1.25rem "GFS Didot", serif;
 }
 
 .play-btn {
-background-color: #E9A5F1;
-border: solid 1px;
-height: 50px;
-width: 150px; 
-cursor: pointer;
-margin-top: 30px;
-border-radius: 30px;
-font-family: "Lilita One", sans-serif;
-font-size: 30px;
-transition: 0.3s ease, transform 0.2s ease;
+  margin-top: 1.25rem;
+  padding: 0.35em 1.5em;
+  border: 1px solid;
+  border-radius: 2rem;
+  background-color: #e9a5f1;
+  font: 1.75rem "Lilita One", sans-serif;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
 }
 
 .play-btn:hover {
-  background-color: #B3ADF5;
-  color: black;
-  transform: scale(1.15);   /* Scales up when you hover the button */
+  background-color: #b3adf5;
+  transform: scale(1.08);
 }
 
-/* Character Styles */
+#sabby,
+#isha {
+  position: absolute;
+  bottom: 8%;
+  width: 17%;
+  height: 61%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+}
 
 #sabby {
-  position: absolute;
-  height: 18rem;
-  top: 8rem;
-  left: -2rem;
-
-  transition: transform 0.3s ease;
-}
-
-#sabby:hover {
-  transform: scale(1.15);
+  left: 1%;
 }
 
 #isha {
-  position: absolute;
-  height: 17rem;
-  top: 8rem;
-  width: 13rem;
-  right:-2rem;
-
-  transition: transform 0.3s ease;
+  right: 1%;
 }
-
-
-#isha:hover {
-  transform: scale(1.15);
-}
-
-/* Falling Hearts Animation */
 
 .hearts-container {
-  display: none;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;  /* Width and height covers the whole browser page */
-  height: 100%;
-  overflow: hidden;   /* Ensures hearts don't show outside this container */
-  pointer-events: none; animation: fall linear infinite;
-  z-index: -1; 
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
 }
 
 .heart {
-    position: absolute;   
-    background-image:   url('/love-maze/images/heart.svg'); 
-    background-size: contain; /* sets the size of svg element to match the set width and height */
-    background-repeat: no-repeat;
-    width: 30px; 
-    height: 30px; 
-    
-    /* Animation properties */
-    animation: fall;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: url('../images/heart.svg') center / contain no-repeat;
+  animation: fall linear both;
 }
 
 @keyframes fall {
-    0% {
-        transform: translateY(-50px);
-        opacity: 1;
-    }
-    40% { 
-        opacity: 1;
-    }
-    60% { 
-        opacity: 0.5;                        /* it slowly fades */
-    }
-    80% { 
-        opacity: 0.2;       
-    }
-    100% {
-        transform: translateY(100vh); 
-        opacity: 0; 
-    }
+  from {
+    transform: translateY(-50px);
+  }
+  to {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
 }
 
-/* --- Welcome Screen Transition (for play button) --- */
-@keyframes fadeOutScale {
-    0% {
-        opacity: 1;
-        transform: scale(1);
-    }
-    100% {
-        opacity: 0;
-        transform: scale(0.8); 
-    }
+@media (max-width: 35rem) {
+  .welcome {
+    padding-inline: 1rem;
+    padding-bottom: clamp(7rem, 26vw, 10rem);
+  }
+
+  #sabby,
+  #isha {
+    bottom: 4%;
+    width: 22%;
+    height: 28%;
+  }
+
+  #sabby { left: 19%; }
+  #isha { right: 19%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart {
+    visibility: hidden;
+    animation-duration: 0.01s !important;
+  }
 }

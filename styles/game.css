@@ -1,354 +1,210 @@
-
 body {
-background: lightblue url('/love-maze/images/background-2.jpeg') center/cover no-repeat;
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-height: 100vh;
-margin: 0;
- 
-background-position: center;
-background-size: cover;
-
-overflow: hidden;
-
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100svh;
+  margin: 0;
+  padding: 1rem;
+  box-sizing: border-box;
+  isolation: isolate;
+  background: lightblue url('../images/background-2.jpeg') center / cover no-repeat;
+  font-family: "Pixelify Sans", sans-serif;
 }
 
-.dialogueContainer {
-  
-  position: relative;
-  width: 70%;
-  height: 70%;
-  top: 20px;
+.dialogueContainer,
+.mazeScene,
+.finishScene {
+  width: 100%;
+  margin-block: auto;
+}
+
+.dialogueContainer:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
 }
 
 .sabRose {
-  position: absolute;
-  width: 40%;
-  bottom: 0;
-  left: 35%;
-  transform: translateX(-50%);
+  width: clamp(8rem, 30vw, 20rem);
+  max-height: 52svh;
+  object-fit: contain;
 }
 
-.dialogueBox {
-  position: absolute;
-  top: -10%;
-  left: 42%;
-  width: 80%;
-  height: 70%;
-  border-radius: 10px;
-}
-
-.dialogueText {
-  position: absolute;
-  font-size: 2rem;
-  font-family: "Pixelify Sans", sans-serif;
-  color: black;
-  width: 48%;
+.speechBubble {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: min(100%, 28rem);
+  min-height: clamp(12rem, 55vw, 17rem);
+  padding: 0.75rem clamp(2.25rem, 8vw, 4rem) 2.5rem;
+  background: url('../images/chatbox.svg') center / 100% 100% no-repeat;
   text-align: center;
-  top: 70px;
-  left: 65px;
-  z-index: 1;
+  font-size: clamp(1.15rem, 4vw, 1.8rem);
 }
 
-.yesBtn {
-   position: absolute;
-  bottom: 1rem;
-  left: 25%;
-  padding: 0.625rem 1.25rem;
-  font-size: 2rem;
-  font-family: "Pixelify Sans", sans-serif;
+.speechBubble p {
+  margin: 0 0 0.55em;
+}
+
+.yesBtn,
+.nextButton {
+  padding: 0.25em 0.9em;
   border: 2px solid black;
-  border-radius: 1.25rem;
-  cursor: pointer;
-  transition: transform 0.3s ease;
+  border-radius: 0.65em;
   background: #fff;
+  font: inherit;
+  color: #111;
+  cursor: pointer;
 }
 
-.yesBtn:hover {
-  transform: scale(1.15);
-  outline: 2px solid #333;
+.yesBtn:hover,
+.nextButton:hover {
+  background: lightblue;
 }
-
-.box {
-  position: absolute;
-  width: 60%;
-  height: 100%;
-  top: 0;
-  left: 0;
-} 
 
 .roseContainer {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;  /* Width and height covers the whole browser page */
-    height: 100%;
-    overflow: hidden;   
-    pointer-events: none; animation: fall linear infinite;
-    z-index: -1; 
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
 }
+
 .rose {
   position: absolute;
-  background: url('/love-maze/images/rose.svg') no-repeat center/contain;
-  width: 4.375rem;
-  height: 4.375rem;
-  animation: fall linear infinite;
+  width: clamp(2rem, 8vw, 4.375rem);
+  aspect-ratio: 1;
+  background: url('../images/rose.svg') center / contain no-repeat;
+  animation: fall linear both;
 }
 
 @keyframes fall {
-    0% {
-        transform: translateY(-100px);
-        opacity: 1;
-    }
-    40% { 
-        opacity: 1;
-    }
-    60% { 
-        opacity: 0.5;                        /* it slowly fades */
-    }
-    80% { 
-        opacity: 0.2;       
-    }
-    100% {
-        transform: translateY(100vh); 
-        opacity: 0; 
-    }
-}
-
-/* --- Welcome Screen Transition (for play button) --- */
-@keyframes fadeOutScale {
-    0% {
-        opacity: 1;
-        transform: scale(1);
-    }
-    100% {
-        opacity: 0;
-        transform: scale(0.8); 
-    }
+  from {
+    transform: translateY(-100px);
+  }
+  to {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
 }
 
 .mazeScene {
-  display: none;
-  position: relative;
-  width: 40%;
-  height: 100%;
-  top: 0;
-  z-index: 1;
-  /* display: flex; justify-content: center; align-items: center; */
-  }
-
-.mazeBackground {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 1;
-    width: 800px;
-    height: 700px;
-    border-radius: 50px;
-    background-color: #FFDFDF;
-    border: solid 4px;
+  text-align: center;
 }
 
+.mazeScene:focus {
+  outline: none;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+}
+
+.header p {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+}
+
+.images {
+  position: relative;
+  width: min(100%, clamp(16rem, 67svh, 38rem));
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border-radius: 8%;
+  background: #ffdfdf;
+  box-shadow: 0 0 0 2px #331b21;
+}
+
+.mazeBackground,
 .mazeWalls {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 2;
-    width: 800px;
-    height: 700px;
-}
-
-.sab, .isha {
   position: absolute;
-  z-index: 2;
-}
-
-.sab {
-  height: 4rem;
-  width: 4rem;  
-  top: 360px;
-  left: 60px;
-}
-
-.isha {
-  height: 4rem;
-  width: 4rem;
-  top: 348px;
-  right: 40px;
-
-}
-
-.header {
-  display: flex;
-  align-items: center ;
-  justify-content: center;
-}
-
-h1, p {
-  position: absolute;
-  z-index: 2;
-}
-
-h1{
-  font-family: "Pixelify Sans", sans-serif;
-  top: 1.8rem;
-  font-size: 3.5rem;
-}
-
-p {
-  font-family: "Pixelify Sans", sans-serif;
-  top: 6.8rem;
-  font-size: 1.5rem;
-}
-
-.controls {
-  display: none;
-  position: absolute;
-  /* display: grid; */
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(3, 1fr);
-  bottom: 5rem;
-  right: 33rem;
-  z-index: 3;
-  gap: 2px;
-}
-
-.upButton, .rightButton, 
-.downButton, .leftButton {
-  display: flex;
-  height: 50px;
-  width: 50px;  
-  cursor: pointer;
-  margin-top: 10px;
-  border-radius: 50%;
-  transition: 0.3s ease, transform 0.2s ease;
-  z-index: 3;
-  font-size: 2rem;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-}
-
-.upButton:active, .rightButton:active, .leftButton:active, .downButton:active {
-  transform: scale(1.50);
-}
-
-.upButton.active,
-.leftButton.active,
-.rightButton.active,
-.downButton.active {
-  transform: scale(1.50);
-}
-
-.upButton {
-  background-image: url(/love-maze/images/up-arrow.svg);
-  grid-column: 2;
-  grid-row: 1;
-
-}
-
-.leftButton {
-  background-image: url(/love-maze/images/left-arrow.svg);
-  grid-column: 1;
-  grid-row: 2;
-}
-
-.rightButton {
-  background-image: url(/love-maze/images/right-arrow.svg);
-  grid-column: 3;
-  grid-row: 2;
-}
-
-
-.downButton {
-  background-image: url(/love-maze/images/down-arrow.svg);
-  grid-column: 2;
-  grid-row: 3;
-}
-
-.finishScene {
-  display: none;
-  position: relative;
-  width: 40%;
-  height: 100%;
-  top: 0;
-  z-index: 1;
-  /* display: flex; justify-content: center; align-items: center; */
-  }
-
-.sabStand {
-  position: absolute;
-  width: 25rem;
-  bottom: 0;
-  top: 10rem;
-  left: 30%;
-  transform: translateX(-50%);
-}
-
-.giveRose {
-  display: none;
-  position: absolute;
-  width: 25rem;
-  bottom: 0;
-  top: 10rem;
-  left: 30%;
-  transform: translateX(-50%);
-}
-
-.ishaStand {
-  position: absolute;
-  width: 19rem;
-  top: 13rem;
-  bottom: 0;
-  left: 75%;
-  transform: translateX(-50%);
-}
-
-.finishDialogue {
-  position: relative;
+  inset: 0;
   width: 100%;
   height: 100%;
 }
 
-.finish {
+.sab,
+.isha {
   position: absolute;
-  font-family: "Pixelify Sans", sans-serif;
-  top: 4.8rem;
-  left: 16.5rem;
-  font-size: 2rem;
-  width: 14rem;
-  z-index: 1;
+  width: 4.5%;
+  transform: translate(-50%, -50%);
 }
 
-.finishBox {
-  position: absolute;
-  left: 20%;  
-  width: 26rem;
-  height: 20rem;
+.isha {
+  width: 7%;
 }
 
-.secondLine, .thirdLine, .fourthLine, .fifthLine, .sixthLine, .seventhLine {
-  opacity: 0;
+.controls {
+  display: grid;
+  grid-template-areas: ". up ." "left down right";
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
 }
 
-.nextButton {
-  position: absolute;
-  height: 3rem;
-  width: 6rem;
-  font-family: 'Pixelify Sans';
-  font-size: 20px;
-  border: solid 3px;
-  border-radius: 10px;
-  background: lightblue;
-  top: 7rem;
-  left: 35rem;
-  transition: 0.3s ease, transform 0.2s ease;
+.controls button {
+  width: clamp(2.5rem, 11vw, 3rem);
+  aspect-ratio: 1;
+  border: 1px solid #331b21;
+  border-radius: 50%;
+  background: #fff center / contain no-repeat;
+  cursor: pointer;
+  touch-action: manipulation;
 }
 
-.nextButton:hover {
-  transform: scale(1.15);
+.controls button:active {
+  transform: scale(0.92);
+}
+
+.controls .upButton {
+  grid-area: up;
+  background-image: url('../images/up-arrow.svg');
+}
+
+.controls .leftButton {
+  grid-area: left;
+  background-image: url('../images/left-arrow.svg');
+}
+
+.controls .rightButton {
+  grid-area: right;
+  background-image: url('../images/right-arrow.svg');
+}
+
+.controls .downButton {
+  grid-area: down;
+  background-image: url('../images/down-arrow.svg');
+}
+
+.finishScene {
+  max-width: 40rem;
+}
+
+.finishDialogue {
+  margin-inline: auto;
+}
+
+.finishCharacters {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 1rem;
+}
+
+.finishCharacters img {
+  width: min(42%, 15rem);
+  max-height: 52svh;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rose {
+    visibility: hidden;
+    animation-duration: 0.01s !important;
+  }
 }

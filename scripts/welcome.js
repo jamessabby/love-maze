@@ -1,59 +1,45 @@
 document.addEventListener('DOMContentLoaded', () => {
-
   const fakeError = document.querySelector('.fake-error');
-
-  const heartsContainer = document.querySelector('.hearts-container') // grabs the hearts-container
+  const heartsContainer = document.querySelector('.hearts-container');
   const playButton = document.querySelector('.play-btn');
-
-  let gameAudio = new Audio('/love-maze/audio/game-audio.mp3');
-  gameAudio.volume = 1.0;
-  gameAudio.loop = true; 
-
   const mainBody = document.querySelector('main');
 
+  const gameAudio = new Audio('audio/game-audio.mp3');
+  gameAudio.volume = 1.0;
+  gameAudio.loop = true;
+
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+
+    heart.style.left = `${Math.random() * 100}vw`;
+    heart.style.animationDuration = `${Math.random() * 4 + 3}s`;
+    heart.style.animationDelay = `${Math.random() * 2}s`;
+
+    heartsContainer.appendChild(heart);
+    heart.addEventListener('animationend', () => {
+      heart.remove();
+    });
+  }
+
   fakeError.addEventListener('click', () => {
+    gameAudio.play().catch(() => {
+      // Browser autoplay policies may still block playback here.
+    });
 
-    gameAudio.play();
+    mainBody.hidden = false;
+    fakeError.hidden = true;
+    playButton.focus();
 
-    heartsContainer.style.display = 'block';
-    mainBody.style.display = 'block';
-    fakeError.style.display = 'none';
+    const heartInterval = setInterval(createHeart, 500);
 
-    function createHeart() {
-        const heart = document.createElement('div');    // creates new div element
-        heart.classList.add('heart');                   // adds the heart css
-
-        // Set random horizontal position
-        heart.style.left = `${Math.random() * 100}vw`;
-
-        // Randomize animation duration for variety (e.g., 3 to 7 seconds)
-        const duration = Math.random() * 4 + 3;                             // Each heart will fall at a slightly different speed
-        heart.style.animationDuration = `${duration}s`;
-
-        // Randomize initial delay slightly (e.g., 0 to 2 seconds)
-        const delay = Math.random() * 2;
-        heart.style.animationDelay = `${delay}s`;
-
-        heartsContainer.appendChild(heart);   // It takes the heart element you've just created and styled, and inserts it as a child inside the heartsContainer HTML element. 
-
-        // Remove heart after its animation ends to clean up DOM
-        heart.addEventListener('animationend', () => {
-            heart.remove();
-        });
-    }
-
-    const heartInterval = setInterval(createHeart, 500);    // the function will be called every 0.5s
-
-    playButton.addEventListener('click', () => {
-      
-      clearInterval(heartInterval);
-
-      setTimeout(() => {
-        window.location.href = 'game.html'
-      }, 400);
-
-    })
-  })
-})
-
-
+    playButton.addEventListener(
+      'click',
+      () => {
+        clearInterval(heartInterval);
+        window.location.href = 'game.html';
+      },
+      { once: true }
+    );
+  }, { once: true });
+});
