@@ -39,11 +39,13 @@ body {
   justify-content: center;
   box-sizing: border-box;
   width: min(100%, 28rem);
-  min-height: clamp(12rem, 55vw, 17rem);
-  padding: 0.75rem clamp(2.25rem, 8vw, 4rem) 2.5rem;
-  background: url('../images/chatbox.svg') center / 100% 100% no-repeat;
+  padding: 2.75rem clamp(2.5rem, 8vw, 3.5rem) 4.5rem;
+  /* Stretch the center while keeping the pixel corners and tail intact. */
+  border-image: url('../images/chatbox.svg') 84 82 148 212 fill /
+    2.625rem 2.5625rem 4.625rem 6.625rem;
   text-align: center;
   font-size: clamp(1.15rem, 4vw, 1.8rem);
+  overflow-wrap: anywhere;
 }
 
 .speechBubble p {
